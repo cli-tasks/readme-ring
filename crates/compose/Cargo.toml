@@ -1,0 +1,16 @@
+[package]
+name = "readme-ring-compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Compone el SVG del anillo a partir de RingMetrics."
+
+[dependencies]
+readme-ring-scan = { path = "../scan" }
+serde = { workspace = true }
+blake3 = { workspace = true }
+resvg = { workspace = true, optional = true }
+
+[features]
+png = ["resvg"]
