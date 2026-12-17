@@ -221,7 +221,7 @@ fn time_now_months() -> i64 {
 fn month_index(commit_secs: i64, now_months: i64) -> Option<usize> {
     let commit_months = commit_secs / SECS_PER_MONTH;
     let diff = now_months - commit_months;
-    if diff >= 0 && diff < 12 {
+    if (0..12).contains(&diff) {
         Some(11 - diff as usize)
     } else {
         None
