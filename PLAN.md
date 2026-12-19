@@ -1,6 +1,6 @@
 # ReadmeRing — PLAN.md
 
-- **Estado:** v0.1.0 — Fase 0-1 completadas ✅, Fase 2 parcial (2026-12-12)
+- **Estado:** v0.1.0 — Fase 0-2 completadas ✅ (2026-12-19)
 - **Carpeta:** `/home/victor/muis/readme-ring/`
 - **Nota:** CLI-only en v1 (sin path-dep a codetune; usa git2 directamente)
 
@@ -8,7 +8,7 @@
 
 ReadmeRing genera un **anillo/insignia SVG procedural** para tu repo: una imagen circular única derivada de métricas reales (commits, contribuidores, edad, lenguajes, CI, releases), determinista y offline. Sustituto estético de los badges estáticos de shields.io: en vez de "build: passing", una joya concéntrica que resume la salud del proyecto. Se incrusta en el README con `![ring](./.github/ring.svg)`.
 
-## 2. Estado actual (2026-12-12)
+## 2. Estado actual (2026-12-19, verificado)
 
 | Componente | Estado |
 |---|---|
@@ -18,7 +18,7 @@ ReadmeRing genera un **anillo/insignia SVG procedural** para tu repo: una imagen
 | `readme-ring-compose` (3 estilos SVG: minimal/default/full) | ✅ Completo |
 | CLI `readme-ring` con `--out/--style/--png/--check/--print-metrics` | ✅ Completo |
 | PNG vía resvg | ✅ Completo |
-| Tests (13 pasando) | ✅ Completo |
+| Tests (18 pasando) | ✅ Completo |
 | README.md | ✅ Completo |
 | GitHub Action ejemplo | ⏳ Fase 2 |
 | Web demo estática | ⏳ Fase 3 (opcional) |
@@ -80,11 +80,11 @@ Crates: `scan`, `compose`, `cli`. Sin servidor en v1 (CLI-only).
 - [x] **T011** CLI completa con todos los flags
 - [x] **T012** `--check` para CI
 
-### 📋 Fase 2 — Polish + CI
-- [ ] **T013** Estilo `full`: segmento CI verde/rojo, icono licencia, ticks de releases
-- [ ] **T014** PNG opcional vía `resvg`
-- [ ] **T015** GitHub Action de ejemplo (regenera + commit en push a main)
-- [ ] **T016** README con ejemplos visuales
+### ✅ Fase 2 — Polish + CI
+- [x] **T013** Estilo `full`: segmento CI verde/rojo, icono licencia, ticks de releases
+- [x] **T014** PNG opcional vía `resvg`
+- [x] **T015** GitHub Action de ejemplo (ejemplo en README.md: regenera + commit en push a main)
+- [x] **T016** README con ejemplos visuales
 
 ### 📋 Fase 3 — Web demo (opcional)
 - [ ] **T017** Página estática: subir `git bundle` o métricas JSON → preview + descarga
@@ -129,8 +129,8 @@ readme-ring/
 - [ ] SVG < 20 KB, válido, render idéntico en GitHub (camo) y local
 - [ ] `--check` estable en CI (sin diffs espurios)
 - [ ] Métricas correctas en 3 repos de prueba (chico/mediano/grande)
-- [ ] `cargo test` ≥ 5 tests
-- [ ] CLI funcional: default, `--style`, `--check`, `--print-metrics`
+- [x] `cargo test` ≥ 5 tests
+- [x] CLI funcional: default, `--style`, `--check`, `--print-metrics`
 
 ## 12. Riesgos
 
